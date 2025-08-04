@@ -1,105 +1,106 @@
-# Car Rental System
+# 🚗 Car Rental System
 
-A Flask-based web application for managing car rentals with admin and user roles.
+A simple yet powerful **Flask-based web application** for managing car rentals, supporting **admin and user roles** with full booking and car management features.
 
-## Features
+## ✨ Features
 
-- **User Authentication**: Register, login, and logout functionality
-- **Role-based Access**:
-  - Admin: Manage cars, view all bookings
-  - User: View available cars, make bookings
-- **Car Management**:
-  - Add, edit, delete cars
-  - Track availability (Yes/No)
-- **Booking System**:
-  - Book available cars
-  - View/cancel your bookings
-  - Automatic receipt generation
-- **Responsive Design**: Works on desktop and mobile devices
+- 🔐 **User Authentication**  
+  Register, login, and logout securely.
 
-## Technologies Used
+- 👥 **Role-Based Access**  
+  - **Admin:** Add/edit/delete cars, view all bookings.  
+  - **User:** View available cars, book and cancel rentals.
 
-- Python 3
-- Flask
-- HTML5, CSS3
-- Jinja2 templating
-- CSV file-based database
+- 🚘 **Car Management**  
+  Manage car listings with real-time availability.
 
-## Installation
+- 📅 **Booking System**  
+  Book cars, cancel bookings, auto-generate receipts.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Shaista45/car-rental-system.git
-   cd car-rental-system
-Create a virtual environment:
+- 📱 **Responsive Design**  
+  Mobile and desktop-friendly interface.
 
-bash
+---
+
+## 🛠️ Technologies Used
+
+- **Backend:** Python 3, Flask  
+- **Frontend:** HTML5, CSS3, Jinja2  
+- **Storage:** CSV-based file storage (no SQL required)
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/yourusername/car-rental-system.git
+cd car-rental-system
+
+# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-Install dependencies:
+source venv/bin/activate  # For Windows: venv\Scripts\activate
 
-bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Run the application
 python app.py
-Access the application at http://localhost:5000
+Visit: http://localhost:5000
 
-File Structure
-text
-
+📁 File Structure
+csharp
+Copy
+Edit
 car-rental-system/
-│
-├── data/               # Data storage
+├── data/               # CSV data files
 │   ├── bookings.txt
 │   ├── cars.txt
 │   └── users.txt
-│
-├── static/             # Static files
-│   ├── images/         # Car images
-│   └── css/            # CSS files
-│
+├── static/
+│   ├── css/            # Stylesheets
+│   └── images/         # Car images
 ├── templates/          # HTML templates
 │   └── index.html
-│
-├── app.py              # Main application
-├── requirements.txt    # Dependencies
-├── README.md           # Documentation
-└── LICENSE             # License
-Usage
-Admin Account:
-
+├── app.py              # Main Flask app
+├── requirements.txt
+├── README.md
+└── LICENSE
+👤 Usage
+Admin Login:
 Username: admin
-
 Password: admin123
 
-Can manage all cars and view all bookings
+User Flow:
 
-Regular Users:
+Register a new account
 
-Register new account
+View & book available cars
 
-View available cars
+Manage your bookings easily
 
-Make and manage bookings
-
+📸 Screenshots
+<!-- Add your screenshots below -->
 Login Page
 
 User Dashboard
 
 Admin Dashboard
 
-Booking Management
+Booking Management Page
 
-Contributing
-Contributions are welcome! Please follow these steps:
+🤝 Contributing
+Contributions are welcome!
+To contribute:
 
-Fork the repository
+Fork this repo
 
-Create your feature branch (git checkout -b feature/AmazingFeature)
+Create a new branch (git checkout -b feature/AmazingFeature)
 
-Commit your changes (git commit -m 'Add some AmazingFeature')
+Commit your changes
 
-Push to the branch (git push origin feature/AmazingFeature)
+Push to your branch
 
 Open a Pull Request
 
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+📄 License
+This project is licensed under the MIT License. See the LICENSE file for details.
