@@ -1,0 +1,12 @@
+
+    CAR RENTAL RECEIPT
+    --------------------------
+    Customer: shaista
+    Car: XYZ (2024)
+    Color: Black
+    Rental Days: 1
+    Daily Rate: PKR 5500
+    Total Price: PKR 5500
+    Booking Date: 2025-08-04 22:47
+    Status: Active
+    

@@ -1,0 +1,12 @@
+id,car_name,year,price_pkr,color,available,image
+CAR_001,Toyota Corolla,2020,5000,Blue,Yes,ToyotaCorolla.jpg
+CAR_002,Honda Civic,2021,6000,Red,No,HondaCivic.jpg
+CAR_003,Ferrari,2020,15000,Brown,Yes,FerrariBlue.jpg
+CAR_004,Ferrari,2020,15000,Red,Yes,Ferrari.webp
+CAR_005,Mercedes,2023,12000,Yellow,Yes,Mercedes.jpeg
+CAR_006,BMW,2025,18000,Pink,Yes,BMW.jpg
+CAR_007,Toyota Fortuner,2024,10000,Purple,Yes,Toyota Fortuner.webp
+CAR_008,Suzuki Mehran,2019,2000,White,Yes,SuzukiMehran.webp
+CAR_009,Toyota Prius,2021,8000,Silver,Yes,ToyotaPrius.jpg
+CAR_010,Nissan Sunny,2020,6000,Black,Yes,NissanSunny.jpg
+CAR_011,XYZ,2024,5500,Black,Yes,default_car.jpg

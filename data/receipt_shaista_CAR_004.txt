@@ -1,0 +1,12 @@
+
+    CAR RENTAL RECEIPT
+    --------------------------
+    Customer: shaista
+    Car: BMW (2025)
+    Color: White
+    Rental Days: 1
+    Daily Rate: PKR 7000
+    Total Price: PKR 7000
+    Booking Date: 2025-08-04 20:42
+    Status: Active
+    

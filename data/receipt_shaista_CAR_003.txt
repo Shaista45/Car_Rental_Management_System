@@ -1,0 +1,12 @@
+
+        CAR RENTAL RECEIPT
+        --------------------------
+        Customer: shaista
+        Car: Ferrari (2020)
+        Color: Brown
+        Rental Days: 1
+        Daily Rate: PKR 15000
+        Total Price: PKR 15000
+        Booking Date: 2025-08-05 02:57
+        Status: Active
+        

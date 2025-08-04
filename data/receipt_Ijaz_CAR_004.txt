@@ -1,0 +1,12 @@
+
+        CAR RENTAL RECEIPT
+        --------------------------
+        Customer: Ijaz
+        Car: Ferrari (2020)
+        Color: Red
+        Rental Days: 2
+        Daily Rate: PKR 15000
+        Total Price: PKR 30000
+        Booking Date: 2025-08-05 03:05
+        Status: Active
+        

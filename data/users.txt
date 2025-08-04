@@ -1,0 +1,6 @@
+username,password,full_name,email,phone
+admin,admin123,Admin User,admin@carrental.com,1234567890
+Alishba,alishba123,Alishba Noureen,alishba@gmail.com,03090583702
+shaista,shaista123,Shaista Noureen,shaistanoureen55@gmail.com,03341011170
+Sidra,sidea123,Sidra Ijaz,sidra@gmail.com,987654234
+Ijaz,ijaz123,Ijaz Hussain,ijaz@gmail.com,03090583704

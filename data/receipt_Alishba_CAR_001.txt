@@ -1,0 +1,11 @@
+
+    CAR RENTAL RECEIPT
+    --------------------------
+    Customer: Alishba
+    Car: Toyota Corolla (2022)
+    Color: Blue
+    Rental Days: 2
+    Daily Rate: PKR 5000
+    Total Price: PKR 10000
+    Booking Date: 2025-08-04
+    

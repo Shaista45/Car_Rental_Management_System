@@ -1,0 +1,12 @@
+
+        CAR RENTAL RECEIPT
+        --------------------------
+        Customer: shaista
+        Car: Honda Civic (2021)
+        Color: Red
+        Rental Days: 1
+        Daily Rate: PKR 6000
+        Total Price: PKR 6000
+        Booking Date: 2025-08-05 02:56
+        Status: Active
+        

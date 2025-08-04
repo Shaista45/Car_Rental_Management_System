@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarRental | Premium Car Rental Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="{{ url_for('home') }}" class="logo">
+                    <i class="fas fa-car"></i> CarRental
+                </a>
+                <div class="nav-links">
+                    {% if 'username' in session %}
+                        <a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        {% if session['role'] == 'admin' %}
+                            <a href="{{ url_for('dashboard') }}"><i class="fas fa-car"></i> Manage Cars</a>
+                        {% else %}
+                            <a href="{{ url_for('show_my_bookings') }}"><i class="fas fa-receipt"></i> My Bookings</a>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a>
+                    {% endif %}
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} fade-in">
+                            <span class="alert-icon">
+                                {% if category == 'success' %}
+                                    <i class="fas fa-check-circle"></i>
+                                {% elif category == 'error' %}
+                                    <i class="fas fa-exclamation-circle"></i>
+                                {% else %}
+                                    <i class="fas fa-info-circle"></i>
+                                {% endif %}
+                            </span>
+                            {{ message }}
+                            <button class="alert-close" onclick="this.parentElement.remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Home Page -->
+        {% if page == 'home' %}
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Premium Car Rental Experience</h1>
+                    <p class="hero-subtitle">Choose from our exclusive collection of luxury and performance vehicles</p>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('login') }}" class="btn btn-hero">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="{{ url_for('register') }}" class="btn btn-hero btn-secondary">
+                            <i class="fas fa-user-plus"></i> Register
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-scroll">
+                    <span>Scroll to explore</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #4361ee, #4cc9f0);">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Wide Selection</h3>
+                    <p>Choose from our diverse fleet of luxury and economy vehicles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #f72585, #ff9e00);">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h3>Best Prices</h3>
+                    <p>Competitive rates with no hidden charges</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #38b000, #4cc9f0);">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our team is always ready to assist you</p>
+                </div>
+            </section>
+        {% endif %}
+
+        <!-- Registration Form -->
+        {% if page == 'register' %}
+            <div class="auth-container">
+                <div class="auth-card fade-in">
+                    <div class="auth-header">
+                        <h2>Create Your Account</h2>
+                        <p>Join our premium car rental service today</p>
+                    </div>
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="form-group">
+                            <label for="username">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                            <div class="password-strength">
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="full_name">
+                                <i class="fas fa-id-card"></i> Full Name
+                            </label>
+                            <input type="text" id="full_name" name="full_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                        <div class="auth-footer">
+                            Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Login Form -->
+        {% if page == 'login' %}
+            <div class="auth-container">
+                <div class="auth-card fade-in">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Login to access your account</p>
+                    </div>
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <div class="form-group">
+                            <label for="username">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        <div class="auth-footer">
+                            Don't have an account? <a href="{{ url_for('register') }}">Register here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Admin Dashboard -->
+{% if page == 'admin_dashboard' %}
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">
+            <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+        </h1>
+        <div class="header-actions">
+            <button class="btn btn-add" onclick="document.getElementById('addCarModal').style.display='flex'">
+                <i class="fas fa-plus"></i> Add New Car
+            </button>
+            <a href="{{ url_for('admin_bookings') }}" class="btn btn-bookings">
+                <i class="fas fa-clipboard-list"></i> View Bookings
+            </a>
+        </div>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Car Name</th>
+                        <th>Year</th>
+                        <th>Price (PKR)</th>
+                        <th>Color</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for car in cars %}
+                        <tr>
+                            <td>{{ car.id }}</td>
+                            <td>
+                                <div class="car-info">
+                                    <div class="car-image-small" style="background-image: url('https://source.unsplash.com/random/300x200/?{{ car.car_name }}');"></div>
+                                    {{ car.car_name }}
+                                </div>
+                            </td>
+                            <td>{{ car.year }}</td>
+                            <td class="price">{{ car.price_pkr }}</td>
+                            <td>
+                                <span class="color-badge" style="background-color: {{ car.color | lower }};"></span>
+                                {{ car.color }}
+                            </td>
+                           <td>
+    <span class="availability {{ 'available' if car.available.lower() == 'yes' else 'not-available' }}">
+        {{ car.available }}
+    </span>
+</td>
+                            <td class="actions">
+                                <button class="btn-action btn-edit" onclick="openEditModal('{{ car.id }}', '{{ car.car_name }}', '{{ car.year }}', '{{ car.price_pkr }}', '{{ car.color }}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <a href="{{ url_for('delete_car', car_id=car.id) }}" class="btn-action btn-delete" onclick="return confirm('Are you sure you want to delete this car?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Add Car Modal -->
+    <div id="addCarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-car"></i> Add New Car
+                </h3>
+                <button class="close-btn" onclick="document.getElementById('addCarModal').style.display='none'">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form action="{{ url_for('add_car') }}" method="POST">
+                <div class="form-group">
+                    <label for="car_name">
+                        <i class="fas fa-car"></i> Car Name
+                    </label>
+                    <input type="text" id="car_name" name="car_name" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="year">
+                            <i class="fas fa-calendar-alt"></i> Year
+                        </label>
+                        <input type="number" id="year" name="year" min="2000" max="{{ datetime.now().year + 1 }}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price_pkr">
+                            <i class="fas fa-tag"></i> Price (PKR)
+                        </label>
+                        <input type="number" id="price_pkr" name="price_pkr" min="1000" step="500" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="color">
+                        <i class="fas fa-palette"></i> Color
+                    </label>
+                    <div class="color-selector">
+                        <input type="text" id="color" name="color" class="form-control" required>
+                        <div class="color-options">
+                            {% for color in ['Red', 'Blue', 'Black', 'White', 'Silver', 'Gray', 'Green', 'Yellow', 'Orange', 'Brown'] %}
+                                <span style="background-color: {{ color.lower() }}; {% if color.lower() == 'white' %}border: 1px solid #ddd;{% endif %}" 
+                                      onclick="document.getElementById('color').value='{{ color }}'"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-block">
+                    <i class="fas fa-plus"></i> Add Car
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Car Modal -->
+    <div id="editCarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-edit"></i> Edit Car
+                </h3>
+                <button class="close-btn" onclick="document.getElementById('editCarModal').style.display='none'">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form action="{{ url_for('update_car') }}" method="POST">
+                <input type="hidden" id="edit_car_id" name="car_id">
+                <div class="form-group">
+                    <label for="edit_car_name">
+                        <i class="fas fa-car"></i> Car Name
+                    </label>
+                    <input type="text" id="edit_car_name" name="car_name" class="form-control" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit_year">
+                            <i class="fas fa-calendar-alt"></i> Year
+                        </label>
+                        <input type="number" id="edit_year" name="year" min="2000" max="{{ datetime.now().year + 1 }}" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_price_pkr">
+                            <i class="fas fa-tag"></i> Price (PKR)
+                        </label>
+                        <input type="number" id="edit_price_pkr" name="price_pkr" min="1000" step="500" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit_color">
+                        <i class="fas fa-palette"></i> Color
+                    </label>
+                    <div class="color-selector">
+                        <input type="text" id="edit_color" name="color" class="form-control" required>
+                        <div class="color-options">
+                            {% for color in ['Red', 'Blue', 'Black', 'White', 'Silver', 'Gray', 'Green', 'Yellow', 'Orange', 'Brown'] %}
+                                <span style="background-color: {{ color.lower() }}; {% if color.lower() == 'white' %}border: 1px solid #ddd;{% endif %}" 
+                                      onclick="document.getElementById('edit_color').value='{{ color }}'"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-block">
+                    <i class="fas fa-save"></i> Update Car
+                </button>
+            </form>
+        </div>
+    </div>
+{% endif %}
+
+{% if page == 'admin_bookings' %}
+    <div class="dashboard-header">
+        <h1 class="dashboard-title">
+            <i class="fas fa-clipboard-list"></i> Booking Management
+        </h1>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="booking-stats">
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <p>{{ stats.total_bookings }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Active</h3>
+            <p>{{ stats.active_bookings }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Cancelled</h3>
+            <p>{{ stats.cancelled_bookings }}</p>
+        </div>
+    </div>
+
+    <div class="card dashboard-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Car</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Price (PKR)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in all_bookings %}
+                    <tr>
+                        <td>{{ booking.username }}</td>
+                        <td>{{ booking.car_name }} ({{ booking.car_id }})</td>
+                        <td>{{ booking.date }}</td>
+                        <td>{{ booking.time }}</td>
+                        <td>{{ booking.price_pkr }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+        <!-- User Dashboard -->
+        {% if page == 'user_dashboard' %}
+          
+    <h1 class="dashboard-title">
+        <i class="fas fa-car"></i> Available Cars
+    </h1>
+    <div class="search-filter">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search cars by name, color..." oninput="filterCars()">
+        </div>
+        <div class="filter-dropdown">
+            <button class="filter-btn" onclick="toggleFilterOptions()">
+                <i class="fas fa-filter"></i>
+                Filter
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="filter-options" id="filterOptions">
+                <div class="filter-option" onclick="setFilter('all')">
+                    <i class="fas fa-check"></i> All Cars
+                </div>
+                <div class="filter-option" onclick="setFilter('price_low')">
+                    <i class="fas fa-arrow-up"></i> Price: Low to High
+                </div>
+                <div class="filter-option" onclick="setFilter('price_high')">
+                    <i class="fas fa-arrow-down"></i> Price: High to Low
+                </div>
+                <div class="filter-option" onclick="setFilter('newest')">
+                    <i class="fas fa-calendar"></i> Newest First
+                </div>
+                <div class="filter-option" onclick="setFilter('available')">
+                    <i class="fas fa-check-circle"></i> Available Only
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="car-grid">
+    {% for car in cars %}
+    <div class="car-card">
+        <div class="car-image-container">
+    <!-- Actual Car Image -->
+    <img src="{{ url_for('static', filename='images/' + car.image) }}"
+         alt="{{ car.car_name }}"
+         class="car-photo"
+         onerror="this.style.display='none'">
+    
+    <!-- Fallback Illustration -->
+    <div class="car-illustration {{
+        'sedan' if 'Corolla' in car.car_name or 'Civic' in car.car_name or 'Sunny' in car.car_name or 'Prius' in car.car_name or 'Mehran' in car.car_name
+        else 'suv' if 'Fortuner' in car.car_name
+        else 'sports' if 'Ferrari' in car.car_name
+        else 'luxury' if 'Mercedes' in car.car_name or 'BMW' in car.car_name
+        else 'default'
+    }}"></div>
+</div>
+        <div class="car-details">
+            <h3 class="car-name">{{ car.car_name }}</h3>
+            <div class="car-specs">
+                <span><i class="fas fa-calendar-alt"></i> {{ car.year }}</span>
+                <span><i class="fas fa-palette"></i> {{ car.color }}</span>
+                <span><i class="fas fa-cogs"></i> Automatic</span>
+                <span><i class="fas fa-gas-pump"></i> Petrol</span>
+            </div>
+            
+            <div class="price-availability">
+                <div class="car-price">
+                    PKR {{ car.price_pkr }} <span>/day</span>
+                </div>
+                <span class="availability available">
+                    <i class="fas fa-check-circle"></i> Available
+                </span>
+            </div>
+            
+            <button class="rent-btn" onclick="openBookingModal('{{ car.id }}', '{{ car.car_name }}', '{{ car.price_pkr }}')">
+                <i class="fas fa-car"></i> Rent Now
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>           
+
+            <!-- Booking Modal -->
+            <div id="bookingModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title">
+                            <i class="fas fa-car"></i> Book Your Car
+                        </h3>
+                        <button class="close-btn" onclick="document.getElementById('bookingModal').style.display='none'">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form action="{{ url_for('book_car') }}" method="POST">
+                        <input type="hidden" id="booking_car_id" name="car_id">
+                        <div class="booking-summary">
+                            <div class="booking-car-image" id="booking_car_image"></div>
+                            <div class="booking-car-info">
+                                <h4 id="booking_car_name"></h4>
+                                <div class="booking-price">
+                                    <span>Price:</span>
+                                    <span id="booking_car_price"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="rental_days">
+                                <i class="fas fa-calendar-day"></i> Rental Days
+                            </label>
+                            <input type="number" id="rental_days" name="rental_days" class="form-control" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment_method">
+                                <i class="fas fa-credit-card"></i> Payment Method
+                            </label>
+                            <select id="payment_method" name="payment_method" class="form-control" required>
+                                <option value="cash">Cash</option>
+                                <option value="credit_card">Credit Card</option>
+                                <option value="debit_card">Debit Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="total_price">
+                                <i class="fas fa-receipt"></i> Total Price
+                            </label>
+                            <input type="text" id="total_price" class="form-control" readonly>
+                        </div>
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-check-circle"></i> Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if page == 'my_bookings' %}
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">
+                    <i class="fas fa-receipt"></i> My Bookings
+                </h1>
+                <a href="{{ url_for('dashboard') }}" class="btn">
+                    <i class="fas fa-car"></i> Rent Another Car
+                </a>
+            </div>
+
+            {% if bookings %}
+                <div class="card bookings-card">
+                    <div class="table-responsive">
+                      <table class="table">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>Booking Date</th>
+            <th>Duration</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in bookings %}
+            <tr>
+                <td>
+                    <div class="booking-car">
+                        <div class="booking-car-name">
+                            <strong>{{ booking.car_name }}</strong>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.rental_days }} days</td>
+                <td class="price">PKR {{ booking.price_pkr }}</td>
+                
+                <td class="actions">
+                    <form action="{{ url_for('cancel_booking') }}" method="POST" style="display: inline;">
+                        <input type="hidden" name="car_id" value="{{ booking.car_id }}">
+                        <input type="hidden" name="booking_date" value="{{ booking.date }}">
+                        <button type="submit" class="btn-action btn-delete" onclick="return confirm('Are you sure you want to delete this booking?')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+                                            
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>No Bookings Yet</h3>
+                    <p>You haven't made any bookings yet. Start by browsing our available cars.</p>
+                    <a href="{{ url_for('dashboard') }}" class="btn">
+                        <i class="fas fa-car"></i> Browse Cars
+                    </a>
+                </div>
+            {% endif %}
+        {% endif %}
+    </main>
+
+    <footer style="padding: 2rem 5%; overflow: hidden;">
+    <div class="footer-container" style="max-width: 1200px; margin: 0 auto;">
+        <div class="footer-content" style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+            <div class="footer-section" style="min-width: 150px;">
+                <h4 style="margin-bottom: 1rem;">Quick Links</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 0.5rem;"><a href="{{ url_for('home') }}" style="text-decoration: none;">Home</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="{{ url_for('dashboard') }}" style="text-decoration: none;">Dashboard</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">About Us</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section" style="min-width: 150px;">
+                <h4 style="margin-bottom: 1rem;">Explore</h4>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">Our Fleet</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">Special Offers</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">FAQ</a></li>
+                    <li style="margin-bottom: 0.5rem;"><a href="#" style="text-decoration: none;">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="margin-top: 2rem; text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="margin: 0.5rem 0;">&copy; {{ current_year }} CarRental System. All rights reserved.</p>
+            <div class="credit" style="margin: 0.5rem 0;">
+                <p style="margin: 0;">Created with <span style="color: #ff3366;">❤</span> by Shaista Noureen</p>
+            </div>
+            <div class="social-icons" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+                <a href="#" aria-label="Facebook" style="color: inherit;"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter" style="color: inherit;"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram" style="color: inherit;"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Open edit modal with car data
+        function openEditModal(id, name, year, price, color) {
+            document.getElementById('edit_car_id').value = id;
+            document.getElementById('edit_car_name').value = name;
+            document.getElementById('edit_year').value = year;
+            document.getElementById('edit_price_pkr').value = price;
+            document.getElementById('edit_color').value = color;
+            document.getElementById('editCarModal').style.display = 'flex';
+        }
+
+        // Open booking modal with car data
+        function openBookingModal(id, name, price) {
+            document.getElementById('booking_car_id').value = id;
+            document.getElementById('booking_car_name').textContent = name;
+            document.getElementById('booking_car_price').textContent = 'PKR ' + price + '/day';
+            document.getElementById('booking_car_image').style.backgroundImage = `url('https://source.unsplash.com/random/300x200/?${name}')`;
+            updateTotalPrice();
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        // Calculate total price
+        function updateTotalPrice() {
+            const days = parseInt(document.getElementById('rental_days').value) || 1;
+            const price = parseInt(document.getElementById('booking_car_price').textContent.replace(/[^\d]/g, '')) || 0;
+            document.getElementById('total_price').value = 'PKR ' + (days * price);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.car-photo').forEach(img => {
+        // Check for AVIF/WEBP support
+        const formats = {
+            'avif': 'image/avif',
+            'webp': 'image/webp'
+        };
+        
+        const src = img.getAttribute('src');
+        const ext = src.split('.').pop().toLowerCase();
+        
+        if (ext in formats && !canPlayType(formats[ext])) {
+            // Convert to JPG fallback if browser doesn't support the format
+            img.src = src.replace(`.${ext}`, '.jpg');
+        }
+    });
+    
+    function canPlayType(type) {
+        return document.createElement('canvas')
+               .toDataURL(type)
+               .indexOf(`data:${type}`) === 0;
+    }
+});
+        // Auto-hide flash messages after 5 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+
+        // Calculate total price when days change
+        document.getElementById('rental_days')?.addEventListener('input', updateTotalPrice);
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Add animation to cards when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.car-card, .feature-card').forEach(card => {
+            observer.observe(card);
+        });
+        // Current filter state
+let currentFilter = 'all';
+let currentSearch = '';
+
+// Toggle filter options dropdown
+function toggleFilterOptions() {
+    const options = document.getElementById('filterOptions');
+    options.classList.toggle('active');
+    const chevron = document.querySelector('.filter-btn i.fa-chevron-down');
+    chevron.style.transform = options.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+}
+
+// Set filter and apply it
+function setFilter(filterType) {
+    currentFilter = filterType;
+    
+    // Update UI
+    document.querySelectorAll('.filter-option').forEach(option => {
+        option.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Close dropdown
+    document.getElementById('filterOptions').classList.remove('active');
+    document.querySelector('.filter-btn i.fa-chevron-down').style.transform = 'rotate(0)';
+    
+    // Apply filter
+    filterCars();
+}
+
+// Filter cars based on search and filter criteria
+function filterCars() {
+    currentSearch = document.getElementById('searchInput').value.toLowerCase();
+    
+    const cars = document.querySelectorAll('.car-card');
+    let visibleCount = 0;
+    
+    cars.forEach(car => {
+        const name = car.querySelector('.car-name').textContent.toLowerCase();
+        const price = parseInt(car.querySelector('.car-price').textContent.replace(/[^\d]/g, ''));
+        const year = parseInt(car.querySelector('.car-specs span:first-child').textContent);
+        const available = car.querySelector('.availability').textContent === 'Available';
+        
+        // Search filter
+        const matchesSearch = name.includes(currentSearch) || 
+                            car.querySelector('.car-specs span:nth-child(2)').textContent.toLowerCase().includes(currentSearch);
+        
+        // Apply current filter
+        let matchesFilter = true;
+        
+        switch(currentFilter) {
+            case 'price_low':
+                // Sort will handle this, just show all
+                break;
+            case 'price_high':
+                // Sort will handle this, just show all
+                break;
+            case 'newest':
+                // Sort will handle this, just show all
+                break;
+            case 'available':
+                matchesFilter = available;
+                break;
+            // 'all' shows everything
+        }
+        
+        if (matchesSearch && matchesFilter) {
+            car.style.display = 'block';
+            visibleCount++;
+        } else {
+            car.style.display = 'none';
+        }
+    });
+    
+    // Apply sorting
+    sortCars();
+    
+    // Show message if no results
+    const noResults = document.getElementById('noResults');
+    if (visibleCount === 0) {
+        if (!noResults) {
+            const carGrid = document.querySelector('.car-grid');
+            carGrid.insertAdjacentHTML('afterend', 
+                `<div class="empty-state" id="noResults">
+                    <div class="empty-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h3>No Cars Found</h3>
+                    <p>Try adjusting your search or filter criteria</p>
+                </div>`);
+        }
+    } else if (noResults) {
+        noResults.remove();
+    }
+}
+
+// Sort cars based on current filter
+function sortCars() {
+    const carGrid = document.querySelector('.car-grid');
+    const cars = Array.from(document.querySelectorAll('.car-card'));
+    
+    // Only sort visible cars
+    const visibleCars = cars.filter(car => car.style.display !== 'none');
+    
+    visibleCars.sort((a, b) => {
+        const priceA = parseInt(a.querySelector('.car-price').textContent.replace(/[^\d]/g, ''));
+        const priceB = parseInt(b.querySelector('.car-price').textContent.replace(/[^\d]/g, ''));
+        const yearA = parseInt(a.querySelector('.car-specs span:first-child').textContent);
+        const yearB = parseInt(b.querySelector('.car-specs span:first-child').textContent);
+        
+        switch(currentFilter) {
+            case 'price_low':
+                return priceA - priceB;
+            case 'price_high':
+                return priceB - priceA;
+            case 'newest':
+                return yearB - yearA;
+            default:
+                return 0; // No sorting for other filters
+        }
+    });
+    
+    // Re-append sorted cars
+    visibleCars.forEach(car => {
+        carGrid.appendChild(car);
+    });
+}
+
+// Close filter dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    const filterBtn = document.querySelector('.filter-btn');
+    const filterOptions = document.getElementById('filterOptions');
+    
+    if (!filterBtn.contains(event.target) )
+    {
+        filterOptions.classList.remove('active');
+        document.querySelector('.filter-btn i.fa-chevron-down').style.transform = 'rotate(0)';
+    }
+});
+
+// Initialize with all cars showing
+document.addEventListener('DOMContentLoaded', function() {
+    filterCars();
+});
+// Function to determine car type for illustration
+function getCarType(carName) {
+    const name = carName.toLowerCase();
+    if (name.includes('suv') || name.includes('jeep') || name.includes('land cruiser')) {
+        return 'suv';
+    } else if (name.includes('sports') || name.includes('ferrari') || name.includes('lamborghini')) {
+        return 'sports';
+    } else if (name.includes('luxury') || name.includes('mercedes') || name.includes('bmw') || name.includes('audi')) {
+        return 'luxury';
+    }
+    return 'sedan'; // default
+}
+// Cancel booking function
+function cancelBooking(carId, bookingDate) {
+    if (confirm('Are you sure you want to cancel this booking?')) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/cancel_booking';
+        
+        const carIdInput = document.createElement('input');
+        carIdInput.type = 'hidden';
+        carIdInput.name = 'car_id';
+        carIdInput.value = carId;
+        form.appendChild(carIdInput);
+        
+        const dateInput = document.createElement('input');
+        dateInput.type = 'hidden';
+        dateInput.name = 'booking_date';
+        dateInput.value = bookingDate;
+        form.appendChild(dateInput);
+        
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+// View user details (for admin)
+function viewUserDetails(username) {
+    // In a real app, this would fetch user details via AJAX
+    alert(`Viewing details for user: ${username}`);
+    // You could implement a modal here to show user details
+}
+// Apply car illustrations after page loads
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.car-card').forEach(card => {
+        const carName = card.querySelector('.car-name').textContent;
+        const carType = getCarType(carName);
+        const illustration = card.querySelector('.car-illustration');
+        illustration.classList.add(carType);
+    });
+});
+
+        // Password strength indicator
+        document.getElementById('password')?.addEventListener('input', function() {
+            const strengthBars = document.querySelectorAll('.strength-bar');
+            const strength = Math.min(this.value.length / 3, 3);
+            
+            strengthBars.forEach((bar, index) => {
+                if (index < strength) {
+                    bar.style.backgroundColor = ['#ef233c', '#ff9e00', '#38b000'][index];
+                } else {
+                    bar.style.backgroundColor = '#e9ecef';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
