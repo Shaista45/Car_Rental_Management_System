@@ -44,20 +44,25 @@ Access the application at http://localhost:5000
 
 File Structure
 text
+
 car-rental-system/
-├── data/               # Data storage (CSV files)
+│
+├── data/               # Data storage
 │   ├── bookings.txt
 │   ├── cars.txt
 │   └── users.txt
+│
 ├── static/             # Static files
 │   ├── images/         # Car images
 │   └── css/            # CSS files
+│
 ├── templates/          # HTML templates
 │   └── index.html
+│
 ├── app.py              # Main application
 ├── requirements.txt    # Dependencies
-├── README.md           # This file
-└── LICENSE             # License file
+├── README.md           # Documentation
+└── LICENSE             # License
 Usage
 Admin Account:
 
